@@ -6,7 +6,7 @@ import type { Generation } from "@/lib/pixora-data";
 
 export function styleLabel(gen: Pick<Generation, "category" | "style">) {
   const found = findStyle(gen.category, gen.style);
-  return found ? (found.category.id === "custom" ? "Custom edit" : `${found.style.label} · ${found.category.label}`) : gen.style;
+  return found ? (found.category.id === "custom" ? "Custom portrait" : `${found.style.label} · ${found.category.label}`) : gen.style;
 }
 
 export function CreationCard({ gen, url }: { gen: Generation; url: string | undefined }) {

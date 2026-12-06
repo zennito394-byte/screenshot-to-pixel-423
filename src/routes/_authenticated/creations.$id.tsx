@@ -18,7 +18,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { ASPECT_RATIOS } from "@/lib/pixora-catalog";
+import { ASPECT_RATIOS, findCategory } from "@/lib/pixora-catalog";
 import {
   aspectFromSize,
   deleteGeneration,
@@ -137,7 +137,7 @@ function CreationDetail() {
                 variant="hero"
                 disabled={!image}
                 onClick={() =>
-                  image && downloadImage(image, downloadName(g)).catch((e: Error) => toast.error(e.message))
+                  image && downloadImage(image, downloadName(g), g.output_size).catch((e: Error) => toast.error(e.message))
                 }
               >
                 <Download /> Download HD
@@ -146,7 +146,7 @@ function CreationDetail() {
                 <Heart className={cn(g.saved && "fill-primary text-primary")} /> {g.saved ? "Saved" : "Save"}
               </Button>
               <Button asChild variant="glass" className="col-span-2">
-                <Link to="/studio" search={{ category: g.category as any, style: g.style ?? undefined, from: undefined, use: undefined }}>
+                <Link to="/studio" search={{ category: findCategory(g.category)?.id, style: g.style }}>
                   <Sparkles /> Create another in this style
                 </Link>
               </Button>

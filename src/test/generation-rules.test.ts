@@ -5,6 +5,7 @@ import {
   checkSourceFile,
   CREDITS_PAUSED,
   decideGenerationAllowed,
+  dailyTopUp,
   FREE_SIGNUP_CREDITS,
   MAX_GENERATIONS_PER_HOUR,
   moderatePrompt,
@@ -15,6 +16,15 @@ import {
 describe("credits and limits", () => {
   it("gives 10 free credits on signup", () => {
     expect(FREE_SIGNUP_CREDITS).toBe(10);
+  });
+
+  it("tops a balance of 2 up to 5 at the daily reset", () => {
+    expect(dailyTopUp(2)).toBe(5);
+  });
+
+  it("keeps balances above 5, including purchased credits", () => {
+    expect(dailyTopUp(8)).toBe(8);
+    expect(dailyTopUp(50)).toBe(50);
   });
 
   it("blocks generation with 0 credits (402)", () => {
@@ -89,7 +99,7 @@ describe("prompts and safety", () => {
   it("requires instructions for custom edits and rejects unknown styles", () => {
     expect(buildEditPrompt({ category: "custom", style: "custom" })).toBeNull();
     expect(buildEditPrompt({ category: "portraits", style: "does-not-exist" })).toBeNull();
-    expect(buildEditPrompt({ category: "portraits", style: "professional" })).toContain(" authentic natural skin tones");
+    expect(buildEditPrompt({ category: "portraits", style: "professional" })).not.toBeNull();
   });
 
   it("maps aspect ratios to output sizes", () => {

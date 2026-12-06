@@ -1,5 +1,6 @@
 // Browser client for /api/generate. Uses XHR so upload progress is real, and parses the SSE reply.
 import { createParser } from "eventsource-parser";
+import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 
 export type GenerateRequest = {
@@ -16,10 +17,11 @@ export type GenerateRequest = {
 
 export type GenerateDone = {
   generationId: string;
-  originalPath: string;
   resultPath: string;
   credits: number;
 };
+
+const doneSchema = z.object({ generationId: z.string().uuid(), resultPath: z.string().min(1), credits: z.number().int().nonnegative() });
 
 export class GenerateError extends Error {
   code: string;
@@ -85,7 +87,8 @@ export async function generateImage(req: GenerateRequest, handlers: GenerateHand
         else if (evt.event === "partial" && typeof payload["b64"] === "string") {
           handlers.onPartial?.(`data:image/png;base64,${payload["b64"]}`);
         } else if (evt.event === "done") {
-          finish(() => resolve(payload as unknown as GenerateDone));
+          const done = doneSchema.safeParse(payload);
+          finish(() => done.success ? resolve(done.data) : reject(new GenerateError("The portrait response was incomplete. Check My Creations before trying again.", "invalid_response")));
         } else if (evt.event === "error") {
           finish(() =>
             reject(

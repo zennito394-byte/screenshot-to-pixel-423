@@ -56,7 +56,7 @@ function PricingPage() {
           <div className="flex flex-col rounded-3xl border border-border bg-card p-6 shadow-card">
             <p className="text-sm font-semibold text-muted-foreground">Free</p>
             <p className="mt-3 font-display text-4xl font-bold">$0</p>
-            <p className="mt-1 text-sm text-muted-foreground">{FREE_SIGNUP_CREDITS} credits on signup, topped back up to {DAILY_FREE_CREDITS} every midnight</p>
+            <p className="mt-1 text-sm text-muted-foreground">{FREE_SIGNUP_CREDITS} credits on signup. Balances below {DAILY_FREE_CREDITS} are topped up at midnight Botswana time; higher balances are kept.</p>
             <ul className="mt-5 flex-1 space-y-2 text-sm">
               <Feature>All retro eras & archetypes</Feature>
               <Feature>Private gallery</Feature>

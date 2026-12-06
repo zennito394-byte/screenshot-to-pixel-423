@@ -13,10 +13,10 @@ export const Route = createFileRoute("/reset-password")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
-      { title: "Set a new password — PIXORA AI" },
-      { name: "description", content: "Choose a new password for your PIXORA AI account." },
-      { property: "og:title", content: "Set a new password — PIXORA AI" },
-      { property: "og:description", content: "Reset your PIXORA AI password." },
+      { title: "Set a new password — Musafa AI" },
+      { name: "description", content: "Choose a new password for your Musafa AI account." },
+      { property: "og:title", content: "Set a new password — Musafa AI" },
+      { property: "og:description", content: "Reset your Musafa AI password." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

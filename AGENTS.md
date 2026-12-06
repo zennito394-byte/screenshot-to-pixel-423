@@ -34,3 +34,7 @@ use the editor.
 - Credit, rate and upload rules live in `src/lib/generation-rules.ts` and are tested in `src/test/generation-rules.test.ts` — one shared source for browser and server checks.
 - Credits are deducted only after the result image is stored, via the server-only `consume_generation_credit` database function — users must never be charged for failed edits.
 - Every route sets `staticData.sitemap` (true / false / "exclude-subtree"); `/sitemap.xml` is built from these decisions, so new public pages must opt in explicitly.
+- Studio is text-to-image only; reject uploaded image inputs explicitly rather than silently discarding them, because the active provider has no reference-image input.
+- Use the shared catalog prompt builder for server validation; unknown styles and empty custom prompts must be rejected before provider calls.
+- Persist successful generations using the database's `succeeded` status and return `credits` in the SSE completion payload, matching the gallery and browser contract.
+- Portrait framing is a centre crop of the provider's square output; Studio and gallery downloads share the export helper to avoid stretched faces or mismatched files.

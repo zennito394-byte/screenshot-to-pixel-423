@@ -116,7 +116,7 @@ export function moderatePrompt(text: string): UploadCheck {
       return {
         ok: false,
         reason:
-          "This request can't be processed. PIXORA does not create intimate, sexual, impersonation or fake-identity edits.",
+          "This request can't be processed. Musafa AI does not create intimate, sexual, impersonation or fake-identity images.",
       };
     }
   }
@@ -139,10 +139,10 @@ export function buildEditPrompt(input: GenerationInput): string | null {
   if (category.id === "custom" && !custom) return null;
 
   const parts = [
-    "Edit the provided photograph.",
+    "Create a new fictional portrait from text. A stunning photorealistic portrait photograph.",
     style.instruction,
     custom ? `Additional instructions from the user: "${custom}"` : "",
-    `Keep unchanged: ${category.preserve}.`,
+    `Visual priorities: ${category.preserve}.`,
     avoid ? `Avoid the following: ${avoid}.` : "",
     "Output a single realistic, high-quality image with natural detail. No text, captions, watermarks or borders.",
   ];

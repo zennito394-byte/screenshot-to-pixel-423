@@ -1,6 +1,7 @@
 # PIXORA AI roadmap
 
-- [ ] Whole-site update — awaiting user's choice of identity-preserving uploads or text-only generation
+- [x] Align the whole site with text-only portrait generation; preserve design, pricing and credit rules
+- [ ] Paid identity-preserving photo editing — held until user authorizes a suitable service and its costs
 - [x] Repair existing Studio and generation input type errors blocking the preview
 
 - [x] Design system (dark charcoal, electric purple/blue, gradients)

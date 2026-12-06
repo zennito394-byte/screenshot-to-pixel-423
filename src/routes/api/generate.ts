@@ -16,8 +16,9 @@ import {
   moderatePrompt,
   outputSizeFor,
   CREDITS_PAUSED,
+  buildEditPrompt,
+  sniffImageType,
 } from "@/lib/generation-rules";
-import { findStyle } from "@/lib/pixora-catalog";
 
 const fieldsSchema = z.object({
   requestId: z.string().min(8).max(64).regex(/^[A-Za-z0-9_-]+$/),
@@ -30,28 +31,6 @@ const fieldsSchema = z.object({
   height: z.coerce.number().int().min(1).max(20000).optional(),
   consent: z.literal("true"),
 });
-
-function buildRetroPrompt(fields: {
-  category: string;
-  style: string;
-  customPrompt?: string;
-  avoidPrompt?: string;
-}): string {
-  const found = findStyle(fields.category, fields.style);
-  const baseInstruction = found?.style.instruction ?? "A cinematic vintage cultural portrait";
-  const custom = fields.customPrompt?.trim();
-  const avoid = fields.avoidPrompt?.trim();
-
-  const parts = [
-    "A stunning high-resolution, photorealistic portrait photograph.",
-    baseInstruction,
-    custom ? `Character details & mood: ${custom}.` : "",
-    "Authentic ethnic skin textures, natural lighting, sharp focus, 35mm film aesthetic, cinematic composition.",
-    avoid ? `Exclude: ${avoid}.` : "No blur, no distorted faces, no text, no captions, no watermarks, no plastic skin.",
-  ];
-
-  return parts.filter(Boolean).join(" ");
-}
 
 export const Route = createFileRoute("/api/generate")({
   staticData: { sitemap: false },
@@ -98,15 +77,21 @@ export const Route = createFileRoute("/api/generate")({
         }
         const fields = parsed.data;
 
+        if (form.get("image") instanceof Blob) {
+          return jsonError(400, "This studio creates new portraits from text. Uploaded-photo editing is not supported.", "image_input_unsupported");
+        }
+
         const moderation = moderatePrompt(`${fields.customPrompt ?? ""} ${fields.avoidPrompt ?? ""}`);
         if (!moderation.ok) return jsonError(422, moderation.reason, "moderation");
 
-        const prompt = buildRetroPrompt({
+        const prompt = buildEditPrompt({
           category: fields.category,
           style: fields.style,
           ...(fields.customPrompt !== undefined ? { customPrompt: fields.customPrompt } : {}),
           ...(fields.avoidPrompt !== undefined ? { avoidPrompt: fields.avoidPrompt } : {}),
         });
+        if (!prompt) return jsonError(400, "Choose a valid style and describe your vision for a custom portrait.", "invalid_style");
+        if (prompt.length > 2048) return jsonError(400, "The combined portrait instructions are too long. Shorten your character details or things to avoid.", "prompt_too_long");
 
         const accountId = process.env["CLOUDFLARE_ACCOUNT_ID"];
         const apiToken = process.env["CLOUDFLARE_API_TOKEN"];
@@ -231,17 +216,30 @@ export const Route = createFileRoute("/api/generate")({
                 steps: 4,
               });
 
-              const resultPath = `${userId}/${generationId}/result.png`;
+               const contentType = sniffImageType(resultBytes);
+               if (!contentType) throw new Error("The AI service returned an unreadable image. Please try again.");
+               const extension = contentType === "image/jpeg" ? "jpg" : contentType === "image/webp" ? "webp" : "png";
+               const resultPath = `${userId}/${generationId}/result.${extension}`;
               const resultUp = await supabaseAdmin.storage
                 .from(STORAGE_BUCKET)
-                .upload(resultPath, resultBytes, { contentType: "image/png", upsert: true });
+                 .upload(resultPath, resultBytes, { contentType, upsert: true });
 
               if (resultUp.error) {
                 await fail("The image was created but couldn't be saved. You were not charged. Please try again.", true);
                 return;
               }
 
-              // Deduct credit after image is saved
+               const { error: completionError } = await supabaseAdmin
+                 .from("generations")
+                 .update({ result_path: resultPath, status: "succeeded", completed_at: new Date().toISOString() })
+                 .eq("id", generationId);
+               if (completionError) {
+                 await supabaseAdmin.storage.from(STORAGE_BUCKET).remove([resultPath]);
+                 await fail("The portrait couldn't be added to your gallery. You were not charged. Please try again.", true);
+                 return;
+               }
+
+               // Deduct credit only after image storage and gallery persistence succeed.
               let remaining = balanceRes.data?.credits ?? 0;
               if (!CREDITS_PAUSED) {
                 const { data, error: creditError } = await supabaseAdmin.rpc("consume_generation_credit", {
@@ -256,19 +254,10 @@ export const Route = createFileRoute("/api/generate")({
                 if (typeof data === "number") remaining = data;
               }
 
-              await supabaseAdmin
-                .from("generations")
-                .update({
-                  result_path: resultPath,
-                  status: "completed",
-                  completed_at: new Date().toISOString(),
-                })
-                .eq("id", generationId);
-
               send("done", {
                 generationId,
                 resultPath,
-                remainingCredits: remaining,
+                 credits: remaining,
               });
             } catch (err) {
               const msg = err instanceof Error ? err.message : "Creation failed. Please try again.";

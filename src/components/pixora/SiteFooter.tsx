@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="space-y-4">
           <Logo />
           <p className="max-w-xs text-sm text-muted-foreground">
-            African Retro Time Machine. Iconic eras & royalty in seconds.
+            African Retro Time Machine. New fictional portraits from text, inspired by iconic eras & royalty.
           </p>
         </div>
         <div>

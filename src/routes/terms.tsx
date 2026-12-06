@@ -19,7 +19,7 @@ export const Route = createFileRoute("/terms")({
 
 function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" updated="November 2026">
+    <LegalPage title="Terms of Service" updated="December 2026">
       <section>
         <h2>Acceptable use</h2>
         <ul>
@@ -39,7 +39,7 @@ function TermsPage() {
       <section>
         <h2>AI generation disclaimer</h2>
         <p>
-          AI-generated imagery is creative interpretation and may occasionally contain artistic inaccuracies or unexpected visual artifacts. You maintain ownership of your generated outputs in accordance with applicable AI licensing, and you assume responsibility for how you distribute them.
+          The current studio creates fictional people from text, not identity-preserving edits of uploaded photos. AI-generated imagery is creative interpretation and may occasionally contain artistic inaccuracies or unexpected visual artifacts. You maintain ownership of your generated outputs in accordance with applicable AI licensing, and you assume responsibility for how you distribute them.
         </p>
       </section>
       <section>

@@ -2,8 +2,12 @@ import { DAILY_FREE_CREDITS, FREE_SIGNUP_CREDITS } from "@/lib/generation-rules"
 
 export const FAQS = [
   {
+    q: "Can I upload my photo and keep my face?",
+    a: "No. The current studio creates fictional people from text and styles. It does not edit uploaded photos or preserve your facial identity.",
+  },
+  {
     q: "What is Musafa AI?",
-    a: "Musafa AI is an African cultural time machine. It generates authentic portraits across iconic vintage decades (50s, 70s, 80s, 90s), traditional royal regalia, hairstyles, and Afrofuturist visions using advanced AI.",
+    a: "Musafa AI is an African cultural time machine. It generates new fictional portraits from text across iconic vintage decades (50s, 70s, 80s, 90s), traditional royal regalia, hairstyles, and Afrofuturist visions using advanced AI.",
   },
   {
     q: "How many free generations do I get?",
@@ -19,7 +23,7 @@ export const FAQS = [
   },
   {
     q: "What aspect ratios are supported?",
-    a: "You can generate portraits in 1:1 (Square), 4:5 (Instagram portrait), 3:4 (Classic), and 16:9 (Cinematic wide).",
+    a: "The AI generates a square image. You can choose 1:1, 4:5, 3:4, or 16:9 framing for the preview and download; non-square exports are centre-cropped.",
   },
   {
     q: "What content is not allowed?",

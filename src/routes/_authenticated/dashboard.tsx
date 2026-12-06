@@ -85,7 +85,7 @@ function Dashboard() {
             <div className="h-full rounded-full bg-gradient-brand" style={{ width: `${pct}%` }} />
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            Each successful portrait uses 1 credit. Failed attempts are never charged. Daily balance resets back up to {DAILY_FREE_CREDITS} every midnight.
+            Each successful portrait uses 1 credit. Failed attempts are never charged. Balances below {DAILY_FREE_CREDITS} are topped up at midnight Botswana time; higher balances stay unchanged.
           </p>
         </div>
         <div className="relative overflow-hidden rounded-3xl border border-primary/40 bg-card p-6 shadow-glow">
@@ -93,7 +93,7 @@ function Dashboard() {
           <Crown className="size-6 text-primary" aria-hidden />
           <h2 className="mt-3 text-lg font-bold">Need more credits?</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Top up your balance anytime with instant credit packs.
+            Top up your balance anytime with credit packs approved after payment.
           </p>
           <Button asChild variant="hero" className="mt-4">
             <Link to="/pricing">View credit packs</Link>

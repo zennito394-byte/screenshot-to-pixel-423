@@ -37,10 +37,10 @@ export const Route = createFileRoute("/_authenticated/admin")({
   },
   head: () => ({
     meta: [
-      { title: "Admin — PIXORA AI" },
+      { title: "Admin — Musafa AI" },
       { name: "description", content: "Approve credit purchases and manage user credits." },
-      { property: "og:title", content: "Admin — PIXORA AI" },
-      { property: "og:description", content: "PIXORA AI admin panel." },
+      { property: "og:title", content: "Admin — Musafa AI" },
+      { property: "og:description", content: "Musafa AI admin panel." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -61,7 +61,7 @@ function AdminPage() {
     { label: "Waiting to approve", value: overview.data?.pending_requests },
     { label: "Users", value: overview.data?.users },
     { label: "New users (7 days)", value: overview.data?.new_users_7d },
-    { label: "Edits (24 hours)", value: overview.data?.edits_24h },
+    { label: "Portraits (24 hours)", value: overview.data?.edits_24h },
   ];
 
   return (
@@ -91,7 +91,7 @@ function AdminPage() {
             Buy requests{pending.length ? ` (${pending.length})` : ""}
           </TabsTrigger>
           <TabsTrigger value="users">Users</TabsTrigger>
-          <TabsTrigger value="edits">Recent edits</TabsTrigger>
+          <TabsTrigger value="edits">Recent portraits</TabsTrigger>
         </TabsList>
         <TabsContent value="requests" className="mt-4">
           <RequestsPanel />
@@ -250,7 +250,7 @@ function UsersPanel({ onAddCredits }: { onAddCredits: (u: UserRow) => void }) {
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {u.display_name ? `${u.display_name} · ` : ""}
-                  {Number(u.edits_succeeded)} edits · joined {new Date(u.created_at).toLocaleDateString()}
+                  {Number(u.edits_succeeded)} portraits · joined {new Date(u.created_at).toLocaleDateString()}
                 </p>
               </div>
               <div className="flex items-center gap-3">
@@ -334,7 +334,7 @@ function EditsPanel() {
   const edits = useQuery(adminGenerationsQuery());
   if (edits.isLoading) return <Loading />;
   if (edits.isError) return <ErrorNote message={edits.error.message} />;
-  if (!edits.data?.length) return <Empty text="No edits yet." />;
+  if (!edits.data?.length) return <Empty text="No portraits yet." />;
   return (
     <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
       {edits.data.map((g) => (
@@ -347,7 +347,7 @@ function EditsPanel() {
             {g.status === "failed" && g.error_message ? <p className="mt-1 text-xs text-destructive">{g.error_message}</p> : null}
           </div>
           <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${g.status === "failed" ? "bg-destructive/15 text-destructive" : "bg-secondary"}`}>
-            {g.status === "completed" ? `Done · ${g.credits_charged} credit${g.credits_charged === 1 ? "" : "s"}` : g.status}
+            {g.status === "succeeded" ? `Done · ${g.credits_charged} credit${g.credits_charged === 1 ? "" : "s"}` : g.status}
           </span>
         </li>
       ))}

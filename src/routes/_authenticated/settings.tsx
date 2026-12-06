@@ -15,10 +15,10 @@ export const Route = createFileRoute("/_authenticated/settings")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
-      { title: "Settings — PIXORA AI" },
-      { name: "description", content: "Manage your PIXORA AI profile, password and photos." },
-      { property: "og:title", content: "Settings — PIXORA AI" },
-      { property: "og:description", content: "Manage your PIXORA AI account." },
+      { title: "Settings — Musafa AI" },
+      { name: "description", content: "Manage your Musafa AI profile, password and portraits." },
+      { property: "og:title", content: "Settings — Musafa AI" },
+      { property: "og:description", content: "Manage your Musafa AI account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -76,9 +76,9 @@ function SettingsPage() {
     try {
       const n = await deleteAllPhotos();
       await queryClient.invalidateQueries({ queryKey: ["generations"] });
-      toast.success(n ? `Deleted ${n} creation${n === 1 ? "" : "s"}` : "You had no photos to delete");
+      toast.success(n ? `Deleted ${n} creation${n === 1 ? "" : "s"}` : "You had no portraits to delete");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Couldn't delete your photos.");
+      toast.error(err instanceof Error ? err.message : "Couldn't delete your portraits.");
     } finally {
       setBusy(null);
     }
@@ -106,10 +106,10 @@ function SettingsPage() {
           </Button>
         </form>
         <div className="space-y-3 rounded-3xl border border-destructive/40 bg-card p-6 shadow-card">
-          <h2 className="text-lg font-bold">Your photos</h2>
-          <p className="text-sm text-muted-foreground">Permanently delete every uploaded photo and AI result.</p>
+          <h2 className="text-lg font-bold">Your portraits</h2>
+          <p className="text-sm text-muted-foreground">Permanently delete all your generated portraits and any older uploaded photos.</p>
           <Button variant="destructive" onClick={removeAll} disabled={busy !== null}>
-            {busy === "delete" ? <Loader2 className="animate-spin" /> : null} Delete all photos
+            {busy === "delete" ? <Loader2 className="animate-spin" /> : null} Delete all portraits
           </Button>
         </div>
         <Button variant="ghost" onClick={signOut}>Log out</Button>

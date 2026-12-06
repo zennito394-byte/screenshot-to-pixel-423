@@ -19,7 +19,7 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="November 2026">
+    <LegalPage title="Privacy Policy" updated="December 2026">
       <section>
         <h2>What we collect</h2>
         <ul>
@@ -31,7 +31,7 @@ function PrivacyPage() {
       <section>
         <h2>How portraits are generated</h2>
         <p>
-          Your generation prompts and styling instructions are processed securely on dedicated servers solely to produce your requested portrait. We do not sell your personal data or use your private generations for commercial advertising.
+          Your text prompts and styling instructions are sent to Cloudflare Workers AI to generate a new fictional portrait. The current studio does not upload photos or extract facial identity data. We do not sell your personal data or use your private generations for commercial advertising.
         </p>
       </section>
       <section>
@@ -43,7 +43,7 @@ function PrivacyPage() {
       <section>
         <h2>Data deletion</h2>
         <p>
-          You can delete any portrait directly from your personal gallery, or request full account deletion through Account Settings or by emailing us. Deleted assets are permanently wiped immediately.
+          You can delete any portrait directly from your personal gallery, or delete all portraits in Settings, or request account deletion by emailing us. Previously uploaded images are included when you delete all portraits.
         </p>
       </section>
       <section>

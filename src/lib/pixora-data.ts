@@ -122,7 +122,15 @@ export async function deleteAllPhotos() {
   return ids.length;
 }
 
-export async function downloadImage(url: string, filename: string) {
+/** Centre crop geometry, shared by portrait exports so faces are never stretched. */
+export function centreCrop(width: number, height: number, targetRatio: number) {
+  if (width <= 0 || height <= 0 || !Number.isFinite(targetRatio) || targetRatio <= 0) throw new Error("Invalid image dimensions.");
+  const cropWidth = Math.min(width, height * targetRatio);
+  const cropHeight = Math.min(height, width / targetRatio);
+  return { x: (width - cropWidth) / 2, y: (height - cropHeight) / 2, width: cropWidth, height: cropHeight };
+}
+
+export async function downloadImage(url: string, filename: string, outputSize?: string | null) {
   let res: Response;
   try {
     res = await fetch(url);
@@ -130,7 +138,26 @@ export async function downloadImage(url: string, filename: string) {
     throw new Error("Download failed. Check your connection and try again.");
   }
   if (!res.ok) throw new Error("Download failed. The link may have expired — please refresh and try again.");
-  const blob = await res.blob();
+  let blob = await res.blob();
+  const size = /^(\d+)x(\d+)$/.exec(outputSize ?? "");
+  if (size) {
+    const width = Number(size[1]);
+    const height = Number(size[2]);
+    if (width <= 0 || height <= 0 || width > 4096 || height > 4096) throw new Error("Invalid export dimensions.");
+    const bitmap = await createImageBitmap(blob);
+    try {
+      const crop = centreCrop(bitmap.width, bitmap.height, width / height);
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Your browser couldn't prepare the download.");
+      ctx.drawImage(bitmap, crop.x, crop.y, crop.width, crop.height, 0, 0, width, height);
+      const png = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (!png) throw new Error("Your browser couldn't prepare the download.");
+      blob = png;
+    } finally { bitmap.close(); }
+  }
   const objectUrl = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = objectUrl;
@@ -158,5 +185,5 @@ export async function fileFromStorage(path: string, name: string): Promise<File>
 }
 
 export function downloadName(gen: Pick<Generation, "id" | "style">) {
-  return `pixora-${gen.style}-${gen.id.slice(0, 8)}.png`;
+  return `musafa-${gen.style}-${gen.id.slice(0, 8)}.png`;
 }

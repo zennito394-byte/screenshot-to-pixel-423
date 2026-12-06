@@ -48,7 +48,7 @@ export const adminGenerationsQuery = () =>
     queryKey: ["admin", "generations"],
     queryFn: async () => {
       const { data, error } = await supabase.rpc("admin_recent_generations", { _limit: 100 });
-      if (error) throw new Error("Couldn't load recent edits.");
+      if (error) throw new Error("Couldn't load recent portraits.");
       return data ?? [];
     },
   });
@@ -101,7 +101,7 @@ export function parseCreditAmount(raw: string): { ok: true; value: number } | { 
 
 /** Pre-filled email to send a buyer their payment details. */
 export function paymentEmailLink(p: { email: string; packName: string; credits: number; price: string }) {
-  const subject = `PIXORA AI — payment details for ${p.packName} (${p.credits} credits)`;
-  const body = `Hi,\n\nThanks for requesting the ${p.packName} pack: ${p.credits} credits for ${p.price}.\n\nPlease pay using the details below:\n\n[add your payment details here]\n\nYour credits will be added as soon as the payment arrives.\n\nPIXORA AI`;
+  const subject = `Musafa AI — payment details for ${p.packName} (${p.credits} credits)`;
+  const body = `Hi,\n\nThanks for requesting the ${p.packName} pack: ${p.credits} credits for ${p.price}.\n\nPlease pay using the details below:\n\n[add your payment details here]\n\nYour credits will be added as soon as the payment arrives.\n\nMusafa AI`;
   return `mailto:${p.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

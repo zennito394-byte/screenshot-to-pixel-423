@@ -238,7 +238,7 @@ export const ASPECT_RATIOS = [
   { id: "4:5", label: "4:5", hint: "Portrait" },
   { id: "3:4", label: "3:4", hint: "Classic" },
   { id: "16:9", label: "16:9", hint: "Wide" },
-  { id: "original", label: "Original", hint: "Keep shape" },
+  { id: "original", label: "Default", hint: "Square" },
 ] as const;
 
 export type AspectRatioId = (typeof ASPECT_RATIOS)[number]["id"];

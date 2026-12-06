@@ -102,22 +102,22 @@ const HIGHLIGHTS = [
   {
     icon: Sparkles,
     title: `${DAILY_FREE_CREDITS} Free Daily Credits`,
-    text: `Start with ${FREE_SIGNUP_CREDITS} free credits on signup, plus ${DAILY_FREE_CREDITS} free credits refreshed automatically every single night at midnight.`,
+    text: `Start with ${FREE_SIGNUP_CREDITS} free credits on signup, balances below ${DAILY_FREE_CREDITS} are topped back up at midnight Botswana time; higher balances are kept.`,
   },
 ];
 
 const RETRO_FAQS = [
   {
     q: "What is the African Retro Time Machine?",
-    a: "Musafa AI is a cultural portrait studio that transports you into legendary cultural eras and archetypes—including 70s Soul & Funk, 80s Township Retro, Setswana Royal Heritage, 1950s Jazz Lounges, and Afrofuturistic visions—with zero prompting needed.",
+    a: "Musafa AI is a cultural portrait studio that creates fictional characters inspired by legendary cultural eras and archetypes—including 70s Soul & Funk, 80s Township Retro, Setswana Royal Heritage, 1950s Jazz Lounges, and Afrofuturistic visions—with zero prompting needed.",
   },
   {
     q: "Do I have to upload a photo to generate?",
-    a: "No! You can generate breathtaking retro portraits instantly by picking any era or archetype and clicking Generate. You can also upload a reference photo optionally if you want.",
+    a: "No! You can generate breathtaking retro portraits instantly by picking any era or archetype and clicking Generate. No photos are uploaded: these are new fictional people, not edits of your face.",
   },
   {
     q: "How many free generations do I get?",
-    a: `Every new account starts with ${FREE_SIGNUP_CREDITS} free credits. In addition, every night at midnight (Botswana time), your balance is topped back up to ${DAILY_FREE_CREDITS} free credits. You can create fresh portraits every day for free.`,
+    a: `Every new account starts with ${FREE_SIGNUP_CREDITS} free credits. In addition, every night at midnight (Botswana time), balances below ${DAILY_FREE_CREDITS} are topped back up to ${DAILY_FREE_CREDITS}; higher balances are unchanged. You can create fresh portraits every day for free.`,
   },
   {
     q: "Can I download and share my creations?",
@@ -166,16 +166,16 @@ function Index() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-black">
                 <img
                   src={CATEGORY_IMAGES["portraits"]}
-                  alt="70s Afro Funk retro portrait example"
+                  alt="Portrait inspiration"
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5">
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="inline-block rounded-full bg-primary/20 px-2.5 py-1 text-[11px] font-semibold text-primary backdrop-blur-md">
-                        1970s Era · 35mm Kodachrome
+                        Portrait inspiration
                       </span>
-                      <h3 className="mt-1 text-lg font-bold text-white">70s Afro Funk & Soul</h3>
+                      <h3 className="mt-1 text-lg font-bold text-white">African cultural portraits</h3>
                     </div>
                     <span className="rounded-xl bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
                       FLUX AI
@@ -185,7 +185,7 @@ function Index() {
               </div>
               <div className="mt-3 flex items-center justify-between px-2 py-1 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1.5">
-                  <Radio className="size-3 text-primary animate-pulse" /> Live Archetype Preview
+                  <Radio className="size-3 text-primary animate-pulse" /> Portrait inspiration
                 </span>
                 <span>Analog Film Aesthetics</span>
               </div>

@@ -24,9 +24,9 @@ export const Route = createFileRoute("/features")({
 const STUDIO = [
   "Curated African vintage eras (50s Sophiatown, 70s Soul, 80s & 90s)",
   "Royal heritage archetypes (Botswana Kgosi, West African Agbada, Haute Couture)",
-  "Output aspect ratios: 1:1, 4:5, 3:4, 16:9, and widescreen",
-  "Custom prompt controls with negative avoidance guidance",
-  "Instant high-definition download and prompt re-use",
+  "Square generation with 1:1, 4:5, 3:4 and 16:9 cropped exports",
+  "Custom character prompts and things-to-avoid guidance",
+  "Full-resolution downloads and style re-use",
   `${FREE_SIGNUP_CREDITS} free credits upon sign up — charged only on successful generations`,
   "Daily free credit top-up every night at midnight",
   "Private personal gallery with instant one-tap deletion",
@@ -38,7 +38,7 @@ function FeaturesPage() {
       <PageHero
         eyebrow="Features & Eras"
         title={<>An African cultural time machine <span className="text-gradient">in your pocket</span></>}
-        intro="Step into iconic retro decades and royal styling powered by advanced AI portrait generation."
+        intro="Create new fictional characters from text, inspired by iconic retro decades and royal styling. No face-preserving photo editing."
       />
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
         <div className="grid gap-6 md:grid-cols-2">
