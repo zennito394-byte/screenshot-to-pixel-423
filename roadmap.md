@@ -1,5 +1,8 @@
 # PIXORA AI roadmap
 
+- [ ] Whole-site update — awaiting user's choice of identity-preserving uploads or text-only generation
+- [x] Repair existing Studio and generation input type errors blocking the preview
+
 - [x] Design system (dark charcoal, electric purple/blue, gradients)
 - [x] Landing page (hero, before/after, categories, how it works, features, FAQ, footer)
 - [x] Features, FAQ, Contact, Privacy, Terms pages

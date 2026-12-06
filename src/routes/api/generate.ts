@@ -101,7 +101,12 @@ export const Route = createFileRoute("/api/generate")({
         const moderation = moderatePrompt(`${fields.customPrompt ?? ""} ${fields.avoidPrompt ?? ""}`);
         if (!moderation.ok) return jsonError(422, moderation.reason, "moderation");
 
-        const prompt = buildRetroPrompt(fields);
+        const prompt = buildRetroPrompt({
+          category: fields.category,
+          style: fields.style,
+          ...(fields.customPrompt !== undefined ? { customPrompt: fields.customPrompt } : {}),
+          ...(fields.avoidPrompt !== undefined ? { avoidPrompt: fields.avoidPrompt } : {}),
+        });
 
         const accountId = process.env["CLOUDFLARE_ACCOUNT_ID"];
         const apiToken = process.env["CLOUDFLARE_API_TOKEN"];

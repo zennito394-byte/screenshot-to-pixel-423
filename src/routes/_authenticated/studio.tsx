@@ -73,7 +73,7 @@ function Studio() {
   const initialCategory = search.category ?? "portraits";
   const [categoryId, setCategoryId] = useState<CategoryId>(initialCategory);
   const [styleId, setStyleId] = useState<string>(
-    findStyle(initialCategory, search.style)?.style.id ?? findCategory(initialCategory)!.styles[0]!.id,
+    findStyle(initialCategory, search.style)?.style.id ?? findCategory(initialCategory)?.styles[0]?.id ?? "professional",
   );
   const [customPrompt, setCustomPrompt] = useState("");
   const [avoidPrompt, setAvoidPrompt] = useState("");
@@ -98,7 +98,7 @@ function Studio() {
     if (phase === "result") resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [phase]);
 
-  const category = findCategory(categoryId)!;
+  const category = findCategory(categoryId) ?? CATEGORIES[0];
   const busy = phase === "uploading" || phase === "generating";
 
   const loadFile = useCallback(async (file: File) => {
@@ -135,8 +135,10 @@ function Studio() {
   }, [search.from, search.use, loadFile]);
 
   function chooseCategory(id: CategoryId) {
+    const firstStyle = findCategory(id)?.styles[0];
+    if (!firstStyle) return;
     setCategoryId(id);
-    setStyleId(findCategory(id)!.styles[0]!.id);
+    setStyleId(firstStyle.id);
   }
 
   function onDrop(e: DragEvent) {
@@ -170,7 +172,7 @@ function Studio() {
 
       const done = await generateImage(
         {
-          image: image?.blob,
+          ...(image ? { image: image.blob } : {}),
           width: baseWidth,
           height: baseHeight,
           category: categoryId,
@@ -221,13 +223,13 @@ function Studio() {
     if (!result) return;
     const next = !result.saved;
     setResult((r) => (r ? { ...r, saved: next } : r));
-    const ok = await setSaved(result.generationId, next);
-    if (!ok) {
-      setResult((r) => (r ? { ...r, saved: !next } : r));
-      toast.error("Couldn't update save status.");
-    } else {
+    try {
+      await setSaved(result.generationId, next);
       toast.success(next ? "Saved to your favorites." : "Removed from favorites.");
       void queryClient.invalidateQueries({ queryKey: ["generations"] });
+    } catch {
+      setResult((r) => (r ? { ...r, saved: !next } : r));
+      toast.error("Couldn't update save status.");
     }
   }
 
@@ -237,17 +239,18 @@ function Studio() {
     downloadImage(result.url, `pixora-${active}-${Date.now()}.png`);
   }
 
+  if (!category) return null;
+
   return (
-    <AppShell
-      breadcrumbs={[{ label: "Studio" }]}
-      actions={
+    <AppShell>
+      <div className="mb-6 flex items-center justify-between gap-3">
+        <h1 className="text-xl font-semibold">Studio</h1>
         <Button variant="outline" size="sm" asChild>
           <Link to="/creations">
             <Images /> My Creations
           </Link>
         </Button>
-      }
-    >
+      </div>
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Main Canvas / Preview */}
         <section className="lg:col-span-7 xl:col-span-8">
@@ -419,11 +422,11 @@ function Studio() {
                     )}
                   >
                     <div className="relative mb-2 aspect-square w-full overflow-hidden rounded-xl bg-secondary">
-                      <img
-                        src={img.src}
+                      {img ? <img
+                        src={img}
                         alt={c.label}
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
+                      /> : <Sparkles className="m-auto size-8 text-primary" />}
                     </div>
                     <span className="text-xs font-medium leading-tight line-clamp-1">{c.label}</span>
                   </button>
