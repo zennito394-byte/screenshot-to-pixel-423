@@ -21,6 +21,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           credits?: number
           plan?: string
@@ -49,6 +50,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credits: number
@@ -98,6 +100,7 @@ export type Database = {
           style: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           aspect_ratio: string
           avoid_prompt?: string | null
@@ -148,6 +151,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -173,6 +177,7 @@ export type Database = {
           reason: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credits_delta: number
@@ -198,6 +203,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -222,7 +228,7 @@ export type Database = {
         Returns: number
       }
       admin_list_credit_requests: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           credits: number
@@ -238,7 +244,7 @@ export type Database = {
         }[]
       }
       admin_list_users: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           credits: number
@@ -251,7 +257,7 @@ export type Database = {
           user_id: string
         }[]
       }
-      admin_overview: { Args: never; Returns: Json }
+      admin_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_recent_generations: {
         Args: { _limit?: number }
         Returns: {
